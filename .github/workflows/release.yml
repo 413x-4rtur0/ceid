@@ -1,0 +1,28 @@
+# Publishes a GitHub Release when a vX.Y.Z tag is pushed (made by `make release V=X.Y.Z`).
+# Build and upload the release artefacts in the marked step once the toolchain is chosen.
+name: release
+on:
+  push:
+    tags: ['v[0-9]+.[0-9]+.[0-9]+']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Quality gate
+        run: |
+          sudo apt-get update && sudo apt-get install -y --no-install-recommends shellcheck
+          make check
+      # - name: Build artefacts   (then add the files to `gh release create` below)
+      - name: Publish the release from its release notes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          notes="docs/05-release-operations/release-notes/$TAG.md"
+          if [ ! -f "$notes" ]; then echo "missing $notes"; exit 1; fi
+          # the release body is the document without its YAML header
+          awk 'NR==1 && /^---$/{h=1; next} h && /^---$/{h=0; next} !h' "$notes" >"$RUNNER_TEMP/notes.md"
+          gh release create "$TAG" --verify-tag --title "$TAG" --notes-file "$RUNNER_TEMP/notes.md"

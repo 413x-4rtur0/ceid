@@ -1,0 +1,34 @@
+# secrets and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# build output
+build/
+dist/
+out/
+*.o
+*.obj
+*.exe
+*.dll
+*.so
+*.dylib
+
+# dependencies and caches
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# logs and temporary files
+*.log
+*.tmp
+
+# OS and editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

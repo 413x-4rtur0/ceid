@@ -1,0 +1,8 @@
+# Supply chain (QO-4): keep the CI actions current. Add the package ecosystem of the project
+# (pip, npm, cargo, gomod …) once the toolchain is chosen.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
